@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Maths Mock Test - Part 4</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #e8f5e9; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #1b5e20, #4caf50); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #c8e6c9; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #a5d6a7; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #1b5e20; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #e8f5e9; border-color: #1b5e20; }
+        #submit-btn { width: 100%; padding: 15px; background: #1b5e20; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #1b5e20; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .explanation { margin-top: 10px; padding: 12px; background: #f1f8e9; border-radius: 5px; font-size: 0.95rem; color: #1b5e20; border: 1px dashed #1b5e20; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #1b5e20; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Maths Paper-2: Part 4</h1>
+        <p>Algebra-1: Expressions & Linear Equations (బీజగణిత సమాసాలు & రేఖీయ సమీకరణాలు)</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #1b5e20; font-size: 1.2rem;">Time Left: 45:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Test / ఫలితాలు చూడండి</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2>Your Result / మీ ఫలితం</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. What is the value of 3x + 5 when x = 4? | x = 4 అయినప్పుడు 3x + 5 విలువ ఎంత?", options: ["12", "17", "9", "20"], correct: 1, exp: "3(4) + 5 = 12 + 5 = 17. | వివరణ: x స్థానంలో 4 ప్రతిక్షేపిస్తే 12 + 5 = 17 వస్తుంది." },
+        { q: "2. The coefficient of y in the expression 5x - 7y + 2 is: | 5x - 7y + 2 అనే సమాసంలో y యొక్క గుణకం ఏది?", options: ["7", "-7", "5", "2"], correct: 1, exp: "The number with its sign multiplied by y is -7. | వివరణ: y తో గుణించబడి ఉన్న సంఖ్య దాని గుర్తుతో సహా -7 అవుతుంది." },
+        { q: "3. Solve for x: 2x - 3 = 7. | 2x - 3 = 7 అయితే x విలువ ఎంత?", options: ["2", "5", "10", "4"], correct: 1, exp: "2x = 7 + 3 => 2x = 10 => x = 5. | వివరణ: 2x = 10, కావున x = 5." },
+        { q: "4. An algebraic expression with only one term is called: | ఒకే పదాన్ని కలిగి ఉన్న బీజగణిత సమాసాన్ని ఏమంటారు?", options: ["Monomial | ఏకపది", "Binomial | ద్విపది", "Trinomial | త్రిపది", "Polynomial"], correct: 0, exp: "Mono means one. So, Monomial. | వివరణ: ఒకే పదం ఉంటే దానిని ఏకపది అంటారు." },
+        { q: "5. Find x if 5x/2 = 10. | 5x/2 = 10 అయితే x విలువ కనుగొనండి:", options: ["2", "4", "25", "20"], correct: 1, exp: "5x = 20 => x = 4. | వివరణ: 5x = 10 * 2 = 20, కావున x = 4." },
+        { q: "6. Sum of x and its reciprocal is represented as: | x మరియు దాని వ్యుత్క్రమము యొక్క మొత్తాన్ని ఇలా సూచిస్తారు:", options: ["x + x", "x + 1/x", "x - 1/x", "x * 1/x"], correct: 1, exp: "Reciprocal of x is 1/x. Sum is x + 1/x. | వివరణ: x యొక్క వ్యుత్క్రమం 1/x. వాటి మొత్తం x + 1/x." },
+        { q: "7. The degree of the expression 4x^2 + 3x + 5 is: | 4x^2 + 3x + 5 అనే సమాసం యొక్క గరిష్ట ఘాతాంకం (Degree) ఎంత?", options: ["1", "2", "3", "5"], correct: 1, exp: "The highest power of the variable x is 2. | వివరణ: చలరాశి x యొక్క గరిష్ట ఘాతాంకం 2." },
+        { q: "8. Solve: 3(x - 2) = 12. | 3(x - 2) = 12 ను సాధించండి:", options: ["4", "6", "10", "14"], correct: 1, exp: "x - 2 = 12/3 => x - 2 = 4 => x = 6. | వివరణ: x - 2 = 4, కావున x = 6." },
+        { q: "9. If 7 is added to twice a number, the result is 21. Find the number: | ఒక సంఖ్య యొక్క రెట్టింపుకు 7 కలిపితే 21 వస్తుంది. ఆ సంఖ్య ఏది?", options: ["7", "14", "28", "3.5"], correct: 0, exp: "2x + 7 = 21 => 2x = 14 => x = 7. | వివరణ: 2x = 14, కావున x = 7." },
+        { q: "10. Like terms in 3x, 4y, 5x, 2z are: | 3x, 4y, 5x, 2z లలో సజాతీయ పదాలు ఏవి?", options: ["3x, 4y", "3x, 5x", "4y, 2z", "All are like terms"], correct: 1, exp: "Terms with the same variable are like terms. | వివరణ: ఒకే చలరాశి (x) ఉన్న పదాలు సజాతీయ పదాలు." },
+        { q: "11. If x/3 + 5 = 8, then x is: | x/3 + 5 = 8 అయితే x విలువ:", options: ["9", "3", "1", "13"], correct: 0, exp: "x/3 = 8 - 5 = 3 => x = 9. | వివరణ: x/3 = 3, కావున x = 9." },
+        { q: "12. The perimeter of a square with side 's' is: | భుజం 's' కలిగిన చతురస్రం చుట్టుకొలత ఎంత?", options: ["s*s", "2s", "4s", "s/4"], correct: 2, exp: "Perimeter = sum of 4 sides = 4s. | వివరణ: చతురస్రం చుట్టుకొలత = 4 * భుజం = 4s." },
+        { q: "13. Value of x^2 - y^2 when x=5, y=3 is: | x=5, y=3 అయినప్పుడు x^2 - y^2 విలువ ఎంత?", options: ["16", "8", "4", "2"], correct: 0, exp: "5^2 - 3^2 = 25 - 9 = 16. | వివరణ: 25 - 9 = 16." },
+        { q: "14. A linear equation in one variable has how many solutions? | ఏకచలరాశిలో రేఖీయ సమీకరణానికి ఎన్ని సాధనలు ఉంటాయి?", options: ["One | ఒకటి", "Two | రెండు", "Infinite | అనంతం", "Zero | సున్నా"], correct: 0, exp: "A linear equation like ax + b = 0 has only one unique solution. | వివరణ: రేఖీయ సమీకరణానికి ఒకే ఒక ఖచ్చితమైన సాధన ఉంటుంది." },
+        { q: "15. Find x if 0.5x = 10. | 0.5x = 10 అయితే x విలువ ఎంత?", options: ["5", "20", "50", "100"], correct: 1, exp: "x = 10 / 0.5 = 100 / 5 = 20. | వివరణ: x = 10 ను 0.5 తో భాగిస్తే 20 వస్తుంది." },
+        { q: "16. Sum of three consecutive integers is 30. The middle integer is: | మూడు వరుస పూర్ణ సంఖ్యల మొత్తం 30. వాటిలో మధ్య సంఖ్య ఏది?", options: ["9", "10", "11", "12"], correct: 1, exp: "x-1 + x + x+1 = 30 => 3x = 30 => x = 10. | వివరణ: 3x = 30 కావున x = 10." },
+        { q: "17. (a + b)^2 is equal to: | (a + b)^2 దేనికి సమానం?", options: ["a^2 + b^2", "a^2 + 2ab + b^2", "a^2 - 2ab + b^2", "2a + 2b"], correct: 1, exp: "This is a standard algebraic identity. | వివరణ: ఇది ఒక ప్రామాణిక సర్వసమీకరణం." },
+        { q: "18. Simplify: 10a - 4a + 2b - b. | 10a - 4a + 2b - b ను సూక్ష్మీకరించండి:", options: ["6a + b", "14a + 3b", "6a - b", "10ab"], correct: 0, exp: "(10-4)a + (2-1)b = 6a + b. | వివరణ: సజాతీయ పదాలను కలిపితే 6a + b వస్తుంది." },
+        { q: "19. If x - 5 = -2, then x is: | x - 5 = -2 అయితే x విలువ ఎంత?", options: ["-7", "7", "3", "-3"], correct: 2, exp: "x = -2 + 5 = 3. | వివరణ: x = 3." },
+        { q: "20. The product of 3x and 4y is: | 3x మరియు 4y ల లబ్దం ఎంత?", options: ["7xy", "12xy", "12x+y", "7x+y"], correct: 1, exp: "3 * 4 * x * y = 12xy. | వివరణ: సంఖ్యలను మరియు చలరాశులను గుణించగా 12xy వస్తుంది." },
+        { q: "21. A number is multiplied by 4 and then 5 is subtracted to get 27. Equation is: | ఒక సంఖ్యను 4 తో గుణించి 5 తీసివేస్తే 27 వస్తుంది. దీనికి సరిపడ సమీకరణం ఏది?", options: ["4x + 5 = 27", "4x - 5 = 27", "x/4 - 5 = 27", "4(x-5) = 27"], correct: 1, exp: "4 times x minus 5 equals 27. | వివరణ: 4x - 5 = 27." },
+        { q: "22. Solve: x/2 + x/3 = 10. | x/2 + x/3 = 10 ను సాధించండి:", options: ["12", "15", "6", "20"], correct: 0, exp: "(3x+2x)/6 = 10 => 5x = 60 => x = 12. | వివరణ: 5x/6 = 10 నుండి 5x = 60, కావున x = 12." },
+        { q: "23. If 2x + 1 = x + 5, then x is: | 2x + 1 = x + 5 అయితే x ఎంత?", options: ["4", "6", "5", "1"], correct: 0, exp: "2x - x = 5 - 1 => x = 4. | వివరణ: x = 4." },
+        { q: "24. The value of (x + y)(x - y) is: | (x + y)(x - y) విలువ ఎంత?", options: ["x^2 + y^2", "x^2 - y^2", "2x - 2y", "x^2 - 2xy + y^2"], correct: 1, exp: "Standard identity: (a+b)(a-b) = a^2 - b^2. | వివరణ: సూత్రం ప్రకారం x^2 - y^2 అవుతుంది." },
+        { q: "25. Age of father is 3 times son's age. If son is 'x', father's age is: | తండ్రి వయస్సు కుమారుని వయస్సుకి 3 రెట్లు. కుమారుని వయస్సు 'x' అయితే తండ్రి వయస్సు ఎంత?", options: ["x + 3", "x/3", "3x", "3 - x"], correct: 2, exp: "3 times x is 3x. | వివరణ: రెట్లు అంటే గుణకారం, కాబట్టి 3x." },
+        { q: "26. Coefficient of x^2 in 5 - 3x^2 + x: | 5 - 3x^2 + x లో x^2 యొక్క గుణకం ఎంత?", options: ["3", "-3", "5", "1"], correct: 1, exp: "The number multiplied by x^2 is -3. | వివరణ: x^2 పక్కన ఉన్న సంఖ్య -3." },
+        { q: "27. Solve: 0.2(x - 3) = 0.4. | 0.2(x - 3) = 0.4 ను సాధించండి:", options: ["5", "2", "7", "4"], correct: 0, exp: "x - 3 = 0.4 / 0.2 = 2 => x = 5. | వివరణ: x - 3 = 2, కావున x = 5." },
+        { q: "28. An identity is true for ____ values of variables. | ఒక సర్వసమీకరణం చలరాశుల ____ విలువలకు నిజమవుతుంది.", options: ["Only one | ఒకే ఒక", "Some | కొన్ని", "All | అన్ని", "Zero | సున్నా"], correct: 2, exp: "An identity is an equation true for all values of its variables. | వివరణ: సర్వసమీకరణం ఏ విలువకైనా నిజమవుతుంది." },
+        { q: "29. If 3x - 1 = 11, then 2x is: | 3x - 1 = 11 అయితే 2x విలువ ఎంత?", options: ["4", "8", "12", "6"], correct: 1, exp: "3x = 12 => x = 4. Then 2x = 2(4) = 8. | వివరణ: x = 4 అయినప్పుడు 2x = 8 అవుతుంది." },
+        { q: "30. Sum of x, y, z is represented as: | x, y, z ల మొత్తాన్ని ఇలా సూచిస్తారు:", options: ["xyz", "x + y + z", "x - y - z", "x/y/z"], correct: 1, exp: "Sum means addition (+). | వివరణ: మొత్తం అంటే సంకలనం (+) చేయాలి." }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Question ${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+                <div class="explanation"><strong>Explanation / వివరణ:</strong><br>${q.exp}</div>
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/questions.length)*100).toFixed(0)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30. / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
